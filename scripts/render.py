@@ -178,15 +178,47 @@ def visual(data):
                     b+=f'<g><path d="M0 0 L6 -5 A8 8 0 1 0 6 5 Z" fill="#E9C548" stroke="{bg}"/><animateMotion path="{motion}" dur="35s" repeatCount="indefinite" rotate="auto"/></g>'
             b+=t(40,192,"Calendar shading reflects actual contribution counts; animation is decorative.",11,muted)
             svg(kind,900,208,b)
-        b=heading("3D CONTRIBUTION CITY","ISOMETRIC / LAST YEAR")
-        for i,j,n in sorted(cells,key=lambda q:q[0]+q[1]):
-            x=95+i*13-j*7;y=140+i*2.6+j*9
-            h=4+80*math.sqrt(n/peak) if n else 0
+               b=heading("NEON CONTRIBUTION CITY","ISOMETRIC / LAST YEAR")
+
+        active_days=sum(1 for _,_,n in cells if n>0)
+        peak_day=max((n for _,_,n in cells),default=0)
+
+        b+=card(24,62,276,76,"CONTRIBUTIONS",str(cal["totalContributions"]))
+        b+=card(312,62,276,76,"ACTIVE DAYS",str(active_days))
+        b+=card(600,62,276,76,"PEAK ACTIVITY",str(peak_day))
+
+        for i,j,n in sorted(cells,key=lambda q:q[0]*2.3+q[1]*9):
+            x=128+i*13-j*7
+            y=220+i*2.3+j*9
+            h=8+76*math.sqrt(n/max(peak_day,1)) if n else 0
             top=y-h
-            b+=f'<path d="M{x} {top} l8 -3 8 3 -8 3 Z" fill="{accent if n else grid}" stroke="{edge}" stroke-width=".5"/>'
-            if n: b+=f'<path d="M{x} {top} l8 3 v{h} l-8 -3 Z" fill="{accent}" opacity=".55" stroke="{edge}" stroke-width=".5"/><path d="M{x+8} {top+3} l8 -3 v{h} l-8 3 Z" fill="{accent}" opacity=".25" stroke="{edge}" stroke-width=".5"/>'
-        b+=t(24,365,"Building height represents contributions per day; scaled to the highest day.",12,muted)
-        svg("city",900,385,b)
+
+            b+=f'<path d="M{x} {y} l8 -3 8 3 -8 3 Z" fill="{grid}" stroke="{edge}" stroke-width=".7"/>'
+
+            if n:
+                b+=f'<path d="M{x} {top} l8 3 v{h} l-8 -3 Z" fill="{accent}" opacity=".38" stroke="{accent}" stroke-width=".7"/>'
+                b+=f'<path d="M{x+8} {top+3} l8 -3 v{h} l-8 3 Z" fill="{accent}" opacity=".18" stroke="{accent}" stroke-width=".7"/>'
+                b+=f'<path d="M{x} {top} l8 -3 8 3 -8 3 Z" fill="{accent}" stroke="{fg}" stroke-width=".6"/>'
+
+                for floor in range(7,int(h),9):
+                    fy=top+floor
+                    b+=path(f"M{x} {fy} l8 3 8 -3",accent,stroke_width=".65",opacity=".8")
+
+        seen=set()
+        for i,w in enumerate(weeks):
+            for d in w["contributionDays"]:
+                date=dt.date.fromisoformat(d["date"])
+                month=date.strftime("%Y-%m")
+                if month not in seen:
+                    seen.add(month)
+                    x=86+i*13
+                    y=293+i*2.3
+                    b+=t(x,y,date.strftime("%b"),10,muted)
+
+        b+=f'<rect x="30" y="145" width="840" height="2" fill="{accent}" opacity=".16">{anim("y","145;415;145","8s")}</rect>'
+
+        b+=t(24,444,"Building heights reflect actual daily contributions.",12,muted)
+        svg("city",900,464,b)
     b=heading("GITHUB TELEMETRY",stamp)
     vals=[("PUBLIC REPOSITORIES",("≥" if data.get("repos_truncated") else "")+str(len(repos)) if repos is not None else "—"),("CONTRIBUTIONS",str(cal["totalContributions"]) if cal else "—"),("FOLLOWERS",str(metrics["followers"]) if metrics else "—"),("REPOSITORY STARS",("≥" if data.get("repos_truncated") else "")+str(sum(r.get("stargazers_count") or 0 for r in repos)) if repos is not None else "—")]
     if cal:
