@@ -176,15 +176,15 @@ Counts are refreshed by GitHub Actions; unavailable data is shown as unavailable
 ## 08 / Contribution Animation
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/snake.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/light/snake.svg">
-  <img alt="Animated snake over contribution calendar" src="assets/dark/snake.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saransb0325/saransb0325/arcade-output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/saransb0325/saransb0325/arcade-output/snake.svg">
+  <img alt="Contribution Snake" src="https://raw.githubusercontent.com/saransb0325/saransb0325/arcade-output/snake-dark.svg" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/pacman.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/light/pacman.svg">
-  <img alt="Animated Pac-Man-style character over contribution calendar" src="assets/dark/pacman.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saransb0325/saransb0325/arcade-output/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/saransb0325/saransb0325/arcade-output/pacman-contribution-graph.svg">
+  <img alt="Pac-Man Contribution Graph" src="https://raw.githubusercontent.com/saransb0325/saransb0325/arcade-output/pacman-contribution-graph-dark.svg" width="100%">
 </picture>
 
 <picture>
