@@ -126,7 +126,8 @@ Recent non-fork, non-archived public repositories (excluding this profile reposi
 
 <!-- PROJECTS:START -->
 
-Public repository data has not been fetched successfully yet.
+- [`portfolio`](https://github.com/saransb0325/portfolio)
+- [`annamalai-hotel`](https://github.com/saransb0325/annamalai-hotel)
 
 <!-- PROJECTS:END -->
 
@@ -267,7 +268,9 @@ Counts are refreshed by GitHub Actions; unavailable data is shown as unavailable
 
 <!-- RECENT:START -->
 
-Public repository data has not been fetched successfully yet.
+- [`saransb0325`](https://github.com/saransb0325/saransb0325)
+- [`portfolio`](https://github.com/saransb0325/portfolio)
+- [`annamalai-hotel`](https://github.com/saransb0325/annamalai-hotel)
 
 <!-- RECENT:END -->
 
