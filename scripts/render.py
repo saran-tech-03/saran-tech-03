@@ -49,7 +49,7 @@ def static():
     b+=f'<g transform="translate(690 133)"><circle r="86" stroke="{edge}" stroke-dasharray="3 7" fill="none"/><circle r="73" stroke="{accent}" stroke-dasharray="55 405" fill="none" stroke-width="2"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/></circle><circle r="61" fill="{panel}" stroke="{edge}"/><path d="M-34 -34 L0 -48 34 -34 V5 Q34 37 0 52 Q-34 37 -34 5 Z" fill="{grid}" stroke="{accent}" stroke-width="2"/>{path("M-17 0 L-4 13 20 -15",accent,stroke_width=5,stroke_linecap="round")}</g>'
     b+=t(52,131,"S A R A N",56,fg,weight=700)+t(55,160,"CYBERSECURITY ENGINEERING STUDENT",16,accent)+t(55,188,"RESEARCH / LEARN / BUILD / SECURE",13,muted)+t(55,222,"Krishnagiri, Tamil Nadu, India",13,fg)
     b+=f'<rect x="26" y="20" width="848" height="1.5" fill="{accent}" opacity=".3">{anim("y","20;252;20","8s")}</rect>'
-    svg("hero",900,276,b)
+    svg("hero",900,276,'<style>@keyframes glow{0%,100%{opacity:1;filter:drop-shadow(0 0 2px #46FFA2)}50%{opacity:.55;filter:drop-shadow(0 0 12px #46FFA2)}}text[font-size="56"]{animation:glow 3s ease-in-out infinite}g[transform="translate(690 133)"]{animation:glow 4s ease-in-out infinite}</style>'+b)
     b=heading("IDENTITY TERMINAL","PROFILE BOOT SEQUENCE")
     for i,s in enumerate(["$ whoami  →  Saran","> Cybersecurity Engineering student","> Ethical hacking enthusiast / aspiring security researcher","> Learning through authorized labs and independent research"]):
         b+=f'<g>{t(28,78+i*27,s,15,accent if i==0 else fg)}{anim("opacity","0;0;1;1;1",str(8)+"s",str(i*.42)+"s")}</g>'
