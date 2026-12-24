@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write
-
+  
 concurrency:
   group: saran-os-dashboard
   cancel-in-progress: false
