@@ -178,7 +178,7 @@ def visual(data):
                     b+=f'<g><path d="M0 0 L6 -5 A8 8 0 1 0 6 5 Z" fill="#E9C548" stroke="{bg}"/><animateMotion path="{motion}" dur="35s" repeatCount="indefinite" rotate="auto"/></g>'
             b+=t(40,192,"Calendar shading reflects actual contribution counts; animation is decorative.",11,muted)
             svg(kind,900,208,b)
-               b=heading("NEON CONTRIBUTION CITY","ISOMETRIC / LAST YEAR")
+        b=heading("NEON CONTRIBUTION CITY","ISOMETRIC / LAST YEAR")
 
         active_days=sum(1 for _,_,n in cells if n>0)
         peak_day=max((n for _,_,n in cells),default=0)
