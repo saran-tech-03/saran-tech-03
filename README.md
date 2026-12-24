@@ -1,10 +1,6 @@
 <!-- SARAN_OS v2.0 | Matrix edition | Profile repository: saransb0325/saransb0325 -->
 <div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/light/hero.svg">
-  <img alt="Saran — cybersecurity engineering student, animated security shield" src="assets/dark/hero.svg" width="100%">
-</picture>
+<img width="100%" src="assets/hero-zero.svg" alt="SARAN_OS Zero Protocol animated cinematic header">
   
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3000&pause=1000&color=22C96D&center=true&vCenter=true&width=550&lines=Cybersecurity+Engineering+Student;Ethical+Hacking+Enthusiast;Aspiring+Security+Researcher;Continuous+Learner" alt="Cybersecurity Engineering Student; Ethical Hacking Enthusiast; Aspiring Security Researcher; Continuous Learner">
 
