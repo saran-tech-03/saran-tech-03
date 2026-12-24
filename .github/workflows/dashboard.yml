@@ -1,0 +1,44 @@
+name: SARAN_OS | Refresh dashboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: saran-os-dashboard
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Render public dashboard
+        env:
+          GH_TOKEN: ${{ secrets.SARAN_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python3 scripts/render.py
+
+      - name: Validate SVG files and README
+        run: python3 scripts/validate.py
+
+      - name: Commit generated assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md assets/
+          if git diff --cached --quiet; then
+            echo 'No dashboard changes.'
+          else
+            git commit -m 'chore: refresh SARAN_OS dashboard'
+            git push
+          fi
